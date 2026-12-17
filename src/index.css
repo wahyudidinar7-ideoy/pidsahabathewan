@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Fredoka', 'Baloo 2', ui-rounded, 'SF Pro Rounded', 'Comic Sans MS', system-ui, sans-serif;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Baloo 2', 'Fredoka', ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+    text-wrap: balance;
+  }
+}
+
+@keyframes floatCloud {
+  0%, 100% {
+    transform: translateX(0px) translateY(0px);
+  }
+  50% {
+    transform: translateX(14px) translateY(-4px);
+  }
+}
+
+@keyframes hopRabbit {
+  0%, 100% {
+    transform: translateY(0) scaleY(1);
+  }
+  20% {
+    transform: translateY(4px) scaleY(0.92);
+  }
+  50% {
+    transform: translateY(-42px) scaleY(1.06);
+  }
+  80% {
+    transform: translateY(0) scaleY(0.95);
+  }
+}
+
+@keyframes stompElephant {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translateY(-10px) rotate(-5deg) scale(1.03);
+  }
+  50% {
+    transform: translateY(4px) rotate(0deg) scale(1.06);
+  }
+  75% {
+    transform: translateY(-10px) rotate(5deg) scale(1.03);
+  }
+}
+
+@keyframes crawlCat {
+  0%, 100% {
+    transform: translateX(-18px) translateY(2px) rotate(-3deg);
+  }
+  50% {
+    transform: translateX(18px) translateY(-6px) rotate(3deg);
+  }
+}
+
+@keyframes gentleWobble {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-8px);
+  }
+  75% {
+    transform: translateX(8px);
+  }
+}
+
+@keyframes popStar {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.18);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-cloud {
+  animation: floatCloud 7s ease-in-out infinite;
+}
+
+.animate-hop {
+  animation: hopRabbit 1.1s ease-in-out infinite;
+}
+
+.animate-stomp {
+  animation: stompElephant 1.3s ease-in-out infinite;
+}
+
+.animate-crawl {
+  animation: crawlCat 1.5s ease-in-out infinite;
+}
+
+.animate-wobble {
+  animation: gentleWobble 0.35s ease-in-out;
+}
+
+.animate-pop-star {
+  animation: popStar 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cloud,
+  .animate-hop,
+  .animate-stomp,
+  .animate-crawl,
+  .animate-wobble,
+  .animate-pop-star {
+    animation: none !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .print-area {
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    background: #ffffff !important;
+  }
+}
